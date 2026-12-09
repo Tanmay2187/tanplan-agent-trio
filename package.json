@@ -1,0 +1,22 @@
+{
+  "name": "tanplan-agent-trio",
+  "version": "1.0.0",
+  "description": "TanPlan by Tanmay — AI Event Planner powered by The Agent Trio (Mastermind, Workhorse, Devil's Advocate).",
+  "main": "planner-engine.js",
+  "scripts": {
+    "test": "node tests/planner.test.js",
+    "lint": "node --check planner-engine.js && node --check app.js && node --check tests/planner.test.js"
+  },
+  "keywords": [
+    "ai-event-planner",
+    "agent-trio",
+    "promptwars",
+    "syntax-squad",
+    "hack2skill"
+  ],
+  "author": "Tanmay",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

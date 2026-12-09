@@ -3,62 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://cdn.jsdelivr.net https://unpkg.com;" />
+  <meta name="referrer" content="no-referrer" />
   <title>TanPlan — Smart Event Studio by Tanmay</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      background-color: #F7F5F0;
-      color: #18181B;
-    }
-    .font-serif-display {
-      font-family: 'Fraunces', Georgia, serif;
-    }
-    .num { font-variant-numeric: tabular-nums; }
-    .agent-highlight {
-      border-color: #1E3A8A !important;
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #FFFFFF !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-200 selection:text-zinc-900">
+  <a href="#main-content" class="sr-only focus:not-sr-only rounded-lg bg-[#18181B] text-white text-xs font-semibold shadow-lg">
+    Skip to main content
+  </a>
+
   <!-- Editorial Top Bar -->
   <header class="bg-[#18181B] text-white sticky top-0 z-30 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-[#D97706] text-white flex items-center justify-center font-serif-display font-bold text-lg shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-[#B45309] text-white flex items-center justify-center font-serif-display font-bold text-lg shrink-0" aria-hidden="true">
           T
         </div>
         <div>
           <div class="flex items-baseline gap-2">
             <h1 class="font-serif-display text-lg sm:text-xl font-bold tracking-tight text-white">TanPlan</h1>
-            <span class="text-[11px] text-zinc-400">by Tanmay</span>
+            <span class="text-[11px] text-zinc-300">by Tanmay</span>
           </div>
-          <p class="text-[11px] text-zinc-400 hidden sm:block">Mastermind &middot; Workhorse &middot; Devil's Advocate</p>
+          <p class="text-[11px] text-zinc-300 hidden sm:block">Mastermind &middot; Workhorse &middot; Devil's Advocate</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="btnApiSettings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer">
-          <span id="apiDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <button id="btnApiSettings" type="button" aria-label="Open AI Engine Settings" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition cursor-pointer">
+          <span id="apiDot" class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
           <span id="apiModeLabel">Smart Mode</span>
         </button>
-        <button id="btnOpenReport" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer">
-          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+        <button id="btnOpenReport" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition cursor-pointer">
+          <i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Export PDF / Print</span>
         </button>
-        <button id="btnCopyPlan" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#D97706] hover:bg-[#B45309] text-white transition cursor-pointer">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+        <button id="btnCopyPlan" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#B45309] hover:bg-[#92400E] text-white transition cursor-pointer">
+          <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span class="hidden sm:inline">Copy Plan</span>
           <span class="sm:hidden">Copy</span>
         </button>
@@ -66,40 +54,40 @@
     </div>
   </header>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-[#18181B] text-white text-xs sm:text-sm font-medium shadow-xl no-print">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+  <!-- Accessible Live Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-[#18181B] text-white text-xs sm:text-sm font-medium shadow-xl no-print">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
     <span id="toastMsg">Done</span>
   </div>
 
   <!-- Printable Report & PDF Modal -->
-  <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-900/60 backdrop-blur-xs p-4 no-print">
+  <div id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-900/60 backdrop-blur-xs p-4 no-print">
     <div class="bg-white border border-[#E5E0D8] rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-[#E5E0D8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
-          <h2 class="font-serif-display text-lg font-bold text-zinc-900">Export PDF &amp; Print Brief</h2>
-          <p class="text-xs text-zinc-500">Download a formatted A4 PDF directly or export HTML/Markdown.</p>
+          <h2 id="reportModalTitle" class="font-serif-display text-lg font-bold text-zinc-900">Export PDF &amp; Print Brief</h2>
+          <p class="text-xs text-zinc-600">Download a formatted A4 PDF directly or export HTML/Markdown.</p>
         </div>
-        <button id="btnCloseReport" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/60 cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button id="btnCloseReport" type="button" aria-label="Close export modal" class="p-1.5 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
       <div id="reportPreviewBody" class="p-6 overflow-y-auto text-sm text-zinc-800 space-y-4 leading-relaxed"></div>
       <div class="px-6 py-4 border-t border-[#E5E0D8] bg-[#FAF9F6] flex flex-wrap items-center justify-end gap-2">
-        <button id="btnDownloadPdf" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#D97706] hover:bg-[#B45309] text-white cursor-pointer">
-          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+        <button id="btnDownloadPdf" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#B45309] hover:bg-[#92400E] text-white cursor-pointer">
+          <i data-lucide="file-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Download PDF</span>
         </button>
         <button id="btnDownloadReportHtml" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] text-white cursor-pointer">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Printable HTML</span>
         </button>
         <button id="btnDownloadReportMd" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-100 text-zinc-800 border border-[#E5E0D8] cursor-pointer">
-          <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+          <i data-lucide="file-code" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Markdown</span>
         </button>
         <button id="btnNativePrint" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#18181B] hover:bg-zinc-800 text-white cursor-pointer">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <i data-lucide="printer" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Print</span>
         </button>
       </div>
@@ -107,35 +95,35 @@
   </div>
 
   <!-- Gemini Settings Modal -->
-  <div id="apiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-900/50 backdrop-blur-xs p-4 no-print">
+  <div id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-900/50 backdrop-blur-xs p-4 no-print">
     <div class="bg-white border border-[#E5E0D8] rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-serif-display text-lg font-bold text-zinc-900">AI Engine Settings</h2>
-        <button id="btnCloseModal" type="button" class="p-1 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <h2 id="apiModalTitle" class="font-serif-display text-lg font-bold text-zinc-900">AI Engine Settings</h2>
+        <button id="btnCloseModal" type="button" aria-label="Close AI settings modal" class="p-1 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
       <p class="text-xs text-zinc-600 leading-relaxed mb-4">
         TanPlan runs out-of-the-box with our adaptive <strong>Smart Mode</strong>. Optionally enter a Google Gemini API key to run live LLM reasoning in your browser.
       </p>
       <label for="geminiKeyInput" class="block text-xs font-semibold text-zinc-700 mb-1.5">Gemini API Key (Optional)</label>
-      <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-sm text-zinc-900 mb-4 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]" />
+      <input id="geminiKeyInput" type="password" autocomplete="off" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-sm text-zinc-900 mb-4 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]" />
       <div class="flex justify-end gap-2">
-        <button id="btnClearKey" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 hover:bg-zinc-100 cursor-pointer">Use Smart Mode</button>
+        <button id="btnClearKey" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer">Use Smart Mode</button>
         <button id="btnSaveKey" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#18181B] hover:bg-zinc-800 text-white cursor-pointer">Save Key</button>
       </div>
     </div>
   </div>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
     <!-- Event Brief Card -->
-    <section class="bg-white border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 no-print">
+    <section aria-labelledby="planFormHeading" class="bg-white border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 no-print">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h2 class="font-serif-display text-lg font-bold text-zinc-900">Plan Your Event</h2>
-          <p class="text-xs text-zinc-500">Try natural descriptions like <em>"Outdoor College Fest"</em>, <em>"Corporate Meetup"</em>, or <em>"24-Hour Hackathon"</em>.</p>
+          <h2 id="planFormHeading" class="font-serif-display text-lg font-bold text-zinc-900">Plan Your Event</h2>
+          <p class="text-xs text-zinc-600">Try natural descriptions like <em>"Outdoor College Fest"</em>, <em>"Corporate Meetup"</em>, or <em>"24-Hour Hackathon"</em>.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Event presets">
           <button type="button" class="preset-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F7F5F0] hover:bg-zinc-200 text-zinc-800 border border-[#E5E0D8] transition cursor-pointer" data-type="Outdoor College Tech Fest" data-budget="50000" data-guests="250" data-currency="INR">Outdoor Fest</button>
           <button type="button" class="preset-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F7F5F0] hover:bg-zinc-200 text-zinc-800 border border-[#E5E0D8] transition cursor-pointer" data-type="AI &amp; Coding Workshop" data-budget="18000" data-guests="60" data-currency="INR">Workshop</button>
           <button type="button" class="preset-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F7F5F0] hover:bg-zinc-200 text-zinc-800 border border-[#E5E0D8] transition cursor-pointer" data-type="Corporate Product Meetup" data-budget="40000" data-guests="100" data-currency="INR">Corporate</button>
@@ -147,7 +135,7 @@
       <form id="eventForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
         <div class="lg:col-span-4">
           <label for="eventType" class="block text-xs font-semibold text-zinc-700 mb-1">Event Type</label>
-          <input id="eventType" type="text" required value="Outdoor College Tech Fest" placeholder="e.g., Outdoor College Fest, Workshop, Birthday" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#E5E0D8] text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
+          <input id="eventType" type="text" required maxlength="120" value="Outdoor College Tech Fest" placeholder="e.g., Outdoor College Fest, Workshop, Birthday" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#E5E0D8] text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
         </div>
 
         <div class="lg:col-span-2">
@@ -163,18 +151,18 @@
               <option value="USD">$ USD</option>
               <option value="EUR">&euro; EUR</option>
             </select>
-            <input id="eventBudget" type="number" min="500" step="100" required value="50000" class="w-full px-3 py-2.5 rounded-r-xl bg-[#F7F5F0] border border-[#E5E0D8] text-sm num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
+            <input id="eventBudget" type="number" min="500" max="100000000" step="100" required value="50000" class="w-full px-3 py-2.5 rounded-r-xl bg-[#F7F5F0] border border-[#E5E0D8] text-sm num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
           </div>
         </div>
 
         <div class="lg:col-span-1">
           <label for="eventGuests" class="block text-xs font-semibold text-zinc-700 mb-1">Guests</label>
-          <input id="eventGuests" type="number" min="5" max="10000" required value="250" class="w-full px-3 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#E5E0D8] text-sm num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
+          <input id="eventGuests" type="number" min="5" max="50000" required value="250" class="w-full px-3 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#E5E0D8] text-sm num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
         </div>
 
         <div class="lg:col-span-2">
           <button id="btnRunAgents" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] text-white transition cursor-pointer">
-            <i data-lucide="play" class="w-4 h-4"></i>
+            <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
             <span>Create Plan</span>
           </button>
         </div>
@@ -182,79 +170,82 @@
     </section>
 
     <!-- The 3 Agents -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-      <div id="cardMastermind" class="bg-white border border-[#E5E0D8] rounded-2xl p-4 transition-all">
+    <section aria-labelledby="agentsHeading" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <h2 id="agentsHeading" class="sr-only">Agent Trio Pipeline Status</h2>
+      <div id="cardMastermind" class="bg-white border border-[#E5E0D8] rounded-2xl p-4 transition-all" aria-live="polite">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-xs font-bold text-zinc-900 inline-flex items-center gap-2">
-            <span class="w-5 h-5 rounded-md bg-zinc-900 text-white inline-flex items-center justify-center text-[11px]">1</span>
+            <span class="w-5 h-5 rounded-md bg-zinc-900 text-white inline-flex items-center justify-center text-[11px]" aria-hidden="true">1</span>
             Mastermind
           </span>
-          <span id="statusMastermind" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700">Ready</span>
+          <span id="statusMastermind" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800">Ready</span>
         </div>
         <p id="logMastermind" class="text-xs text-zinc-600 leading-relaxed">Breaks the event into clear steps and assigns them.</p>
       </div>
 
-      <div id="cardWorkhorse" class="bg-white border border-[#E5E0D8] rounded-2xl p-4 transition-all">
+      <div id="cardWorkhorse" class="bg-white border border-[#E5E0D8] rounded-2xl p-4 transition-all" aria-live="polite">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-xs font-bold text-zinc-900 inline-flex items-center gap-2">
-            <span class="w-5 h-5 rounded-md bg-[#1E3A8A] text-white inline-flex items-center justify-center text-[11px]">2</span>
+            <span class="w-5 h-5 rounded-md bg-[#1E3A8A] text-white inline-flex items-center justify-center text-[11px]" aria-hidden="true">2</span>
             Workhorse
           </span>
-          <span id="statusWorkhorse" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700">Ready</span>
+          <span id="statusWorkhorse" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800">Ready</span>
         </div>
         <p id="logWorkhorse" class="text-xs text-zinc-600 leading-relaxed">Completes the schedule, budget split, and checklist.</p>
       </div>
 
-      <div id="cardAdvocate" class="bg-white border border-[#E5E0D8] rounded-2xl p-4 transition-all">
+      <div id="cardAdvocate" class="bg-white border border-[#E5E0D8] rounded-2xl p-4 transition-all" aria-live="polite">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-xs font-bold text-zinc-900 inline-flex items-center gap-2">
-            <span class="w-5 h-5 rounded-md bg-[#D97706] text-white inline-flex items-center justify-center text-[11px]">3</span>
+            <span class="w-5 h-5 rounded-md bg-[#B45309] text-white inline-flex items-center justify-center text-[11px]" aria-hidden="true">3</span>
             Devil's Advocate
           </span>
-          <span id="statusAdvocate" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700">Ready</span>
+          <span id="statusAdvocate" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800">Ready</span>
         </div>
         <p id="logAdvocate" class="text-xs text-zinc-600 leading-relaxed">Checks for mistakes &amp; sends work back to be fixed.</p>
       </div>
     </section>
 
     <!-- Smart Logistics & Budget Snapshot -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <section aria-labelledby="metricsHeading" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <h2 id="metricsHeading" class="sr-only">Plan Summary Metrics</h2>
       <div class="bg-white border border-[#E5E0D8] rounded-2xl p-4">
-        <p class="text-xs text-zinc-500">Total Budget</p>
+        <p class="text-xs text-zinc-600">Total Budget</p>
         <p id="kpiAllocated" class="text-xl font-bold num text-zinc-900 mt-0.5">--</p>
         <p id="kpiBudgetSub" class="text-[11px] font-medium text-emerald-700 mt-0.5">--</p>
       </div>
       <div class="bg-white border border-[#E5E0D8] rounded-2xl p-4">
-        <p class="text-xs text-zinc-500">Cost per Guest</p>
+        <p class="text-xs text-zinc-600">Cost per Guest</p>
         <p id="kpiPerGuest" class="text-xl font-bold num text-zinc-900 mt-0.5">--</p>
-        <p id="kpiGuestsSub" class="text-[11px] text-zinc-500 mt-0.5">--</p>
+        <p id="kpiGuestsSub" class="text-[11px] text-zinc-600 mt-0.5">--</p>
       </div>
       <div class="bg-white border border-[#E5E0D8] rounded-2xl p-4">
-        <p class="text-xs text-zinc-500">Smart Guest Buffer</p>
+        <p class="text-xs text-zinc-600">Smart Guest Buffer</p>
         <p id="kpiBuffer" class="text-xl font-bold num text-zinc-900 mt-0.5">--</p>
-        <p id="kpiStaffSub" class="text-[11px] text-zinc-500 mt-0.5">--</p>
+        <p id="kpiStaffSub" class="text-[11px] text-zinc-600 mt-0.5">--</p>
       </div>
       <div class="bg-white border border-[#E5E0D8] rounded-2xl p-4">
-        <p class="text-xs text-zinc-500">Plan Health</p>
+        <p class="text-xs text-zinc-600">Plan Health</p>
         <p id="kpiHealth" class="text-xl font-bold num text-emerald-700 mt-0.5">--</p>
-        <p id="kpiChecklistSub" class="text-[11px] text-zinc-500 mt-0.5">--</p>
+        <p id="kpiChecklistSub" class="text-[11px] text-zinc-600 mt-0.5">--</p>
       </div>
     </section>
 
     <!-- Main Output Workspace -->
-    <section class="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden">
+    <section aria-labelledby="workspaceHeading" class="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden">
+      <h2 id="workspaceHeading" class="sr-only">Event Plan Workspace</h2>
       <div class="border-b border-[#E5E0D8] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 bg-[#FAF9F6] no-print">
-        <nav class="flex items-center gap-1 py-2.5 overflow-x-auto" aria-label="Plan sections">
-          <button type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#18181B] text-white transition whitespace-nowrap cursor-pointer" data-tab="schedule">
+        <nav class="flex items-center gap-1 py-2.5 overflow-x-auto" role="tablist" aria-label="Plan sections">
+          <button id="tab-schedule" type="button" role="tab" aria-selected="true" aria-controls="panel-schedule" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#18181B] text-white transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer" data-tab="schedule">
             Schedule
           </button>
-          <button type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap cursor-pointer" data-tab="budget">
+          <button id="tab-budget" type="button" role="tab" aria-selected="false" aria-controls="panel-budget" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer" data-tab="budget">
             Budget Split
           </button>
-          <button type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap cursor-pointer" data-tab="checklist">
+          <button id="tab-checklist" type="button" role="tab" aria-selected="false" aria-controls="panel-checklist" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer" data-tab="checklist">
             Checklist
           </button>
-          <button type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer" data-tab="audit">
+          <button id="tab-audit" type="button" role="tab" aria-selected="false" aria-controls="panel-audit" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer" data-tab="audit">
             <span>Audit &amp; Fixes</span>
             <span id="auditBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-900">0</span>
           </button>
@@ -262,11 +253,11 @@
 
         <div class="flex items-center gap-2 my-2">
           <button id="btnTestMistake" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">
-            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>Re-Check Plan</span>
           </button>
           <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-zinc-100 text-zinc-700 border border-[#E5E0D8] transition cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>CSV</span>
           </button>
         </div>
@@ -274,15 +265,15 @@
 
       <div class="p-4 sm:p-6">
         <!-- Schedule Tab -->
-        <div id="panel-schedule" class="tab-panel space-y-4">
+        <div id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" class="tab-panel space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="font-serif-display text-base font-bold text-zinc-900">Run-of-Show Schedule</h3>
-              <p class="text-xs text-zinc-500">Algorithmically checked for time clashes, setup windows, and breaks.</p>
+              <p class="text-xs text-zinc-600">Algorithmically checked for time clashes, setup windows, and breaks.</p>
             </div>
             <div class="flex items-center gap-2 no-print">
-              <input id="newSchedTime" type="text" placeholder="05:30 PM" class="w-24 px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs num text-zinc-900" />
-              <input id="newSchedTitle" type="text" placeholder="Add activity..." class="w-40 sm:w-52 px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs text-zinc-900" />
+              <input id="newSchedTime" type="text" aria-label="New schedule time" placeholder="05:30 PM" class="w-24 px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs num text-zinc-900" />
+              <input id="newSchedTitle" type="text" aria-label="New schedule activity" placeholder="Add activity..." class="w-40 sm:w-52 px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs text-zinc-900" />
               <button id="btnAddSched" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181B] hover:bg-zinc-800 text-white cursor-pointer">Add</button>
             </div>
           </div>
@@ -290,13 +281,13 @@
         </div>
 
         <!-- Budget Tab -->
-        <div id="panel-budget" class="tab-panel hidden space-y-6">
+        <div id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" class="tab-panel hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 overflow-x-auto space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <h3 class="font-serif-display text-base font-bold text-zinc-900">Budget Split</h3>
-                  <p class="text-xs text-zinc-500">Edit any amount inline; includes a 10% safety reserve.</p>
+                  <p class="text-xs text-zinc-600">Edit any amount inline; includes a 10% safety reserve.</p>
                 </div>
                 <button id="btnAutoBalance" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] text-white transition no-print cursor-pointer">
                   Fit to Budget
@@ -304,10 +295,10 @@
               </div>
               <table class="w-full text-left border-collapse">
                 <thead>
-                  <tr class="border-b border-[#E5E0D8] text-[11px] uppercase tracking-wider text-zinc-500">
-                    <th class="py-2 pr-3">Category</th>
-                    <th class="py-2 px-3">Includes</th>
-                    <th class="py-2 pl-3 text-right">Amount</th>
+                  <tr class="border-b border-[#E5E0D8] text-[11px] uppercase tracking-wider text-zinc-600">
+                    <th scope="col" class="py-2 pr-3">Category</th>
+                    <th scope="col" class="py-2 px-3">Includes</th>
+                    <th scope="col" class="py-2 pl-3 text-right">Amount</th>
                   </tr>
                 </thead>
                 <tbody id="budgetTableBody" class="divide-y divide-zinc-100 text-sm"></tbody>
@@ -322,47 +313,47 @@
 
             <div class="lg:col-span-5 bg-[#F7F5F0] border border-[#E5E0D8] rounded-2xl p-4">
               <div class="relative h-72">
-                <canvas id="budgetChart"></canvas>
+                <canvas id="budgetChart" role="img" aria-label="Event budget allocation doughnut chart"></canvas>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Checklist Tab -->
-        <div id="panel-checklist" class="tab-panel hidden space-y-4">
+        <div id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist" class="tab-panel hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="font-serif-display text-base font-bold text-zinc-900">Action Checklist</h3>
-              <p class="text-xs text-zinc-500">Track pre-event, day-before, and event-day tasks.</p>
+              <p class="text-xs text-zinc-600">Track pre-event, day-before, and event-day tasks.</p>
             </div>
             <div class="flex items-center gap-2 no-print">
-              <select id="newTaskPhase" aria-label="Phase" class="px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs text-zinc-800">
+              <select id="newTaskPhase" aria-label="New task phase" class="px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs text-zinc-800">
                 <option value="Pre-Event">Pre-Event</option>
                 <option value="Day Before">Day Before</option>
                 <option value="Event Day">Event Day</option>
               </select>
-              <input id="newTaskText" type="text" placeholder="Add a task..." class="w-40 sm:w-52 px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs text-zinc-900" />
+              <input id="newTaskText" type="text" aria-label="New checklist task" placeholder="Add a task..." class="w-40 sm:w-52 px-2.5 py-1.5 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-xs text-zinc-900" />
               <button id="btnAddTask" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181B] hover:bg-zinc-800 text-white cursor-pointer">Add</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 no-print" id="phaseFilterBar">
-            <button type="button" class="phase-filter px-2.5 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white cursor-pointer" data-phase="All">All</button>
-            <button type="button" class="phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer" data-phase="Pre-Event">Pre-Event</button>
-            <button type="button" class="phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer" data-phase="Day Before">Day Before</button>
-            <button type="button" class="phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer" data-phase="Event Day">Event Day</button>
+          <div class="flex flex-wrap items-center gap-1.5 no-print" id="phaseFilterBar" role="group" aria-label="Filter checklist by phase">
+            <button type="button" aria-pressed="true" class="phase-filter px-2.5 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white cursor-pointer" data-phase="All">All</button>
+            <button type="button" aria-pressed="false" class="phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer" data-phase="Pre-Event">Pre-Event</button>
+            <button type="button" aria-pressed="false" class="phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer" data-phase="Day Before">Day Before</button>
+            <button type="button" aria-pressed="false" class="phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer" data-phase="Event Day">Event Day</button>
           </div>
 
           <div class="w-full bg-zinc-100 rounded-full h-2 overflow-hidden">
-            <div id="checklistProgressBar" class="bg-[#1E3A8A] h-2 transition-all duration-300" style="width: 0%"></div>
+            <div id="checklistProgressBar" role="progressbar" aria-label="Checklist completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="bg-[#1E3A8A] h-2 transition-all duration-300" style="width: 0%"></div>
           </div>
           <div id="checklistContainer" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
 
         <!-- Audit & Fixes Tab -->
-        <div id="panel-audit" class="tab-panel hidden space-y-5">
+        <div id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" class="tab-panel hidden space-y-5">
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3.5 rounded-xl bg-[#F7F5F0] border border-[#E5E0D8] no-print">
-            <input id="customConstraintInput" type="text" placeholder="Ask agents to adjust (e.g., 'Outdoor rain backup', 'Add 50 guests', 'Vegan menu', 'Cut budget 15%')" class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D8] text-xs sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]" />
+            <input id="customConstraintInput" type="text" aria-label="Send natural-language revision to agents" placeholder="Ask agents to adjust (e.g., 'Outdoor rain backup', 'Add 50 guests', 'Vegan menu', 'Cut budget 15%')" class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D8] text-xs sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]" />
             <button id="btnApplyConstraint" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#18181B] hover:bg-zinc-800 text-white cursor-pointer shrink-0">
               Send Back &amp; Fix
             </button>
@@ -378,1105 +369,12 @@
     </section>
   </main>
 
-  <script>
-    const CURRENCY_SYMBOLS = { INR: '\u20B9', USD: '$', EUR: '\u20AC' };
-    const PDF_CURRENCY_PREFIX = { INR: 'Rs. ', USD: '$', EUR: 'EUR ' };
-    let budgetChartInstance = null;
-    let geminiApiKey = '';
-
-    try {
-      geminiApiKey = localStorage.getItem('tanplan_gemini_key') || '';
-    } catch (e) {
-      geminiApiKey = '';
-    }
-
-    const state = {
-      eventType: 'Outdoor College Tech Fest',
-      eventDate: '',
-      budget: 50000,
-      currency: 'INR',
-      guests: 250,
-      schedule: [],
-      budgetItems: [],
-      checklist: [],
-      auditLog: [],
-      v1Snapshot: { total: 0, clashes: 0, missingItems: 0 },
-      v2Snapshot: { total: 0, clashes: 0, contingency: 0 },
-      fixesCount: 0,
-      phaseFilter: 'All'
-    };
-
-    function formatMoney(amount) {
-      const sym = CURRENCY_SYMBOLS[state.currency] || '\u20B9';
-      const num = Math.round(Number(amount) || 0);
-      return sym + num.toLocaleString(state.currency === 'INR' ? 'en-IN' : 'en-US');
-    }
-
-    function formatPdfMoney(amount) {
-      const sym = PDF_CURRENCY_PREFIX[state.currency] || 'Rs. ';
-      const num = Math.round(Number(amount) || 0);
-      return sym + num.toLocaleString(state.currency === 'INR' ? 'en-IN' : 'en-US');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2600);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function getDefaultDate() {
-      const d = new Date();
-      d.setDate(d.getDate() + 10);
-      return d.toISOString().split('T')[0];
-    }
-
-    function analyzeEventContext(input) {
-      const lower = input.eventType.toLowerCase();
-      return {
-        isOutdoor: /outdoor|garden|lawn|open|terrace|rooftop|ground/.test(lower),
-        isHackathon: /hackathon|ideathon|codejam|24-hour|24hr/.test(lower),
-        isCorporate: /corporate|meetup|summit|networking|launch|panel/.test(lower),
-        isFest: /fest|concert|cultural|carnival|annual/.test(lower),
-        isWorkshop: /workshop|seminar|bootcamp|training|conference|talk/.test(lower),
-        isLarge: input.guests >= 150,
-        perGuestBudget: input.budget / Math.max(1, input.guests)
-      };
-    }
-
-    // Genuine 3-Agent Pipeline: Mastermind -> Workhorse v1 -> Devil's Advocate Audit -> Workhorse v2
-    function runSmartEngine(input) {
-      const ctx = analyzeEventContext(input);
-
-      // 1. Mastermind: Task Decomposition
-      const mastermindSteps = [
-        `Profile event: ${ctx.isOutdoor ? 'Outdoor' : 'Indoor'} ${input.eventType} for ${input.guests} guests (${ctx.isLarge ? 'large-scale ops' : 'focused group'}).`,
-        `Draft initial run-of-show schedule & assign owners.`,
-        `Allocate ${formatMoney(input.budget)} (${formatMoney(ctx.perGuestBudget)}/guest) across categories.`,
-        `Compile pre-event, day-before, and event-day checklist.`
-      ];
-
-      // 2. Workhorse v1 (Unchecked initial draft)
-      let v1Budget = [];
-      let v1Schedule = [];
-      let v1Checklist = [];
-
-      if (ctx.isHackathon) {
-        v1Budget = [
-          { id: 'b1', category: 'Venue, Power & High-Speed Wi-Fi', notes: `24-hr hall, extension boards for ${input.guests} builders`, amount: Math.round(input.budget * 0.28) },
-          { id: 'b2', category: 'Meals, Midnight Chai & Coffee', notes: 'Lunch, dinner, midnight snacks & breakfast', amount: Math.round(input.budget * 0.38) },
-          { id: 'b3', category: 'Prizes, Swag & Certificates', notes: 'Winner pool, stickers & participant kits', amount: Math.round(input.budget * 0.25) },
-          { id: 'b4', category: 'AV & Mentor Hospitality', notes: 'Mics, projector, jury support', amount: Math.round(input.budget * 0.14) }
-        ];
-        v1Schedule = [
-          { id: 's1', time: '09:00 AM', duration: '45 min', title: 'Check-in & Team Onboarding', owner: 'Ops Desk', fixedByAdvocate: false },
-          { id: 's2', time: '09:00 AM', duration: '30 min', title: 'Problem Statement Drop', owner: 'Lead Host', fixedByAdvocate: false },
-          { id: 's3', time: '10:15 AM', duration: '180 min', title: 'Build Sprint 1 + Mentor Check-in', owner: 'Mentors', fixedByAdvocate: false },
-          { id: 's6', time: '09:30 AM', duration: '90 min', title: 'Code Freeze, Jury Demos & Awards (Day 2)', owner: 'Jury & MC', fixedByAdvocate: false }
-        ];
-        v1Checklist = [
-          { id: 'c1', phase: 'Pre-Event', priority: 'High', text: 'Verify Wi-Fi bandwidth for simultaneous AI/API calls', done: false },
-          { id: 'c2', phase: 'Day Before', priority: 'High', text: 'Test power strips at every table cluster', done: false },
-          { id: 'c3', phase: 'Event Day', priority: 'Medium', text: 'Publish judging rubric & submission deadline', done: false }
-        ];
-      } else if (ctx.isCorporate) {
-        v1Budget = [
-          { id: 'b1', category: 'Conference Hall & Branding', notes: `Stage backdrop & seating for ${input.guests}`, amount: Math.round(input.budget * 0.34) },
-          { id: 'b2', category: 'High Tea & Networking Lunch', notes: 'Executive catering & coffee bar', amount: Math.round(input.budget * 0.38) },
-          { id: 'b3', category: 'AV, Live Stream & Badges', notes: 'Wireless mics, LED screen, QR check-in', amount: Math.round(input.budget * 0.20) },
-          { id: 'b4', category: 'Speaker Gifts & Photography', notes: 'Mementos & event coverage', amount: Math.round(input.budget * 0.14) }
-        ];
-        v1Schedule = [
-          { id: 's1', time: '09:30 AM', duration: '30 min', title: 'Badge Pickup & Coffee Networking', owner: 'Welcome Desk', fixedByAdvocate: false },
-          { id: 's2', time: '09:30 AM', duration: '45 min', title: 'Keynote & Product Demo', owner: 'Leadership', fixedByAdvocate: false },
-          { id: 's3', time: '10:45 AM', duration: '75 min', title: 'Panel Discussion & Q&A', owner: 'Moderator', fixedByAdvocate: false },
-          { id: 's4', time: '01:00 PM', duration: '60 min', title: 'Closing & Open Networking', owner: 'Host', fixedByAdvocate: false }
-        ];
-        v1Checklist = [
-          { id: 'c1', phase: 'Pre-Event', priority: 'High', text: 'Send calendar invites & QR pass to attendees', done: false },
-          { id: 'c2', phase: 'Day Before', priority: 'High', text: 'Collect speaker slide decks & test clicker', done: false },
-          { id: 'c3', phase: 'Event Day', priority: 'Medium', text: 'Confirm VIP seating & mic batteries', done: false }
-        ];
-      } else if (ctx.isFest) {
-        v1Budget = [
-          { id: 'b1', category: 'Venue & Stage', notes: 'Main hall/ground, lighting & sound', amount: Math.round(input.budget * 0.30) },
-          { id: 'b2', category: 'Food & Hydration', notes: `Refreshments & water for ${input.guests} guests`, amount: Math.round(input.budget * 0.32) },
-          { id: 'b3', category: 'Branding & Passes', notes: 'Banners, ID lanyards & promo', amount: Math.round(input.budget * 0.14) },
-          { id: 'b4', category: 'Prizes & Guest Kits', notes: 'Trophies, certificates & goodies', amount: Math.round(input.budget * 0.18) },
-          { id: 'b5', category: 'AV & Tech', notes: 'Mics, projector & backup Wi-Fi', amount: Math.round(input.budget * 0.12) }
-        ];
-        v1Schedule = [
-          { id: 's1', time: '09:00 AM', duration: '45 min', title: 'Gates Open & Check-in', owner: 'Ops Team', fixedByAdvocate: false },
-          { id: 's2', time: '09:00 AM', duration: '45 min', title: 'Opening Keynote', owner: 'Stage Lead', fixedByAdvocate: false },
-          { id: 's3', time: '10:30 AM', duration: '120 min', title: 'Main Sessions & Booths', owner: 'Event Leads', fixedByAdvocate: false },
-          { id: 's5', time: '01:30 PM', duration: '90 min', title: 'Finals & Showcase', owner: 'Jury & MC', fixedByAdvocate: false },
-          { id: 's6', time: '03:00 PM', duration: '60 min', title: 'Awards & Closing', owner: 'Organizers', fixedByAdvocate: false }
-        ];
-        v1Checklist = [
-          { id: 'c1', phase: 'Pre-Event', priority: 'High', text: `Confirm venue capacity for ${input.guests} guests`, done: false },
-          { id: 'c2', phase: 'Pre-Event', priority: 'High', text: 'Get college/management approvals & permits', done: false },
-          { id: 'c3', phase: 'Day Before', priority: 'Medium', text: 'Print passes & stage cue cards', done: false },
-          { id: 'c4', phase: 'Event Day', priority: 'High', text: 'Test sound & projector 1 hour early', done: false }
-        ];
-      } else if (ctx.isWorkshop) {
-        v1Budget = [
-          { id: 'b1', category: 'Room & Seating', notes: `Space for ${input.guests} attendees`, amount: Math.round(input.budget * 0.28) },
-          { id: 'b2', category: 'Tea & Working Lunch', notes: '2 tea breaks + lunch boxes', amount: Math.round(input.budget * 0.36) },
-          { id: 'b3', category: 'Mentor & Kits', notes: 'Speaker fee, notebooks & pens', amount: Math.round(input.budget * 0.24) },
-          { id: 'b4', category: 'AV & Wi-Fi', notes: 'Projector, mic & router', amount: Math.round(input.budget * 0.16) }
-        ];
-        v1Schedule = [
-          { id: 's1', time: '09:30 AM', duration: '30 min', title: 'Check-in & Wi-Fi Setup', owner: 'Registration', fixedByAdvocate: false },
-          { id: 's2', time: '10:00 AM', duration: '105 min', title: 'Session 1: Core Concepts', owner: 'Lead Mentor', fixedByAdvocate: false },
-          { id: 's4', time: '12:45 PM', duration: '105 min', title: 'Session 2: Hands-on Lab', owner: 'Mentors', fixedByAdvocate: false },
-          { id: 's5', time: '02:30 PM', duration: '30 min', title: 'Q&A & Certificates', owner: 'Host', fixedByAdvocate: false }
-        ];
-        v1Checklist = [
-          { id: 'c1', phase: 'Pre-Event', priority: 'High', text: 'Send setup instructions to attendees', done: false },
-          { id: 'c2', phase: 'Day Before', priority: 'High', text: 'Test HDMI, mic & Wi-Fi speed', done: false },
-          { id: 'c3', phase: 'Event Day', priority: 'Medium', text: 'Share feedback QR code', done: false }
-        ];
-      } else {
-        v1Budget = [
-          { id: 'b1', category: 'Venue & Decor', notes: `Decor & seating for ${input.guests}`, amount: Math.round(input.budget * 0.30) },
-          { id: 'b2', category: 'Food & Cake', notes: 'Snacks, dinner & custom cake', amount: Math.round(input.budget * 0.45) },
-          { id: 'b3', category: 'Music & Games', notes: 'Sound system & host', amount: Math.round(input.budget * 0.15) },
-          { id: 'b4', category: 'Gifts & Photos', notes: 'Return gifts & photographer', amount: Math.round(input.budget * 0.15) }
-        ];
-        v1Schedule = [
-          { id: 's1', time: '06:00 PM', duration: '45 min', title: 'Guest Arrival & Drinks', owner: 'Host', fixedByAdvocate: false },
-          { id: 's2', time: '06:00 PM', duration: '50 min', title: 'Games & Music', owner: 'MC / DJ', fixedByAdvocate: false },
-          { id: 's3', time: '07:35 PM', duration: '25 min', title: 'Cake Cutting & Photos', owner: 'Family', fixedByAdvocate: false },
-          { id: 's4', time: '08:00 PM', duration: '75 min', title: 'Dinner & Return Gifts', owner: 'Caterer', fixedByAdvocate: false }
-        ];
-        v1Checklist = [
-          { id: 'c1', phase: 'Pre-Event', priority: 'High', text: `Confirm ${input.guests} plates with caterer`, done: false },
-          { id: 'c2', phase: 'Day Before', priority: 'High', text: 'Confirm cake delivery time', done: false },
-          { id: 'c3', phase: 'Event Day', priority: 'Medium', text: 'Test music playlist early', done: false }
-        ];
-      }
-
-      // 3. Devil's Advocate: Real Algorithmic Audit of Workhorse v1
-      const issues = [];
-      const v1Total = v1Budget.reduce((s, i) => s + i.amount, 0);
-      if (v1Total > input.budget) {
-        issues.push(`Over Budget: v1 spent ${formatMoney(v1Total)} (${formatMoney(v1Total - input.budget)} over ${formatMoney(input.budget)}) with 0% reserve.`);
-      }
-
-      const v1Times = new Set();
-      let v1Clashes = 0;
-      v1Schedule.forEach(s => {
-        if (v1Times.has(s.time)) v1Clashes++;
-        v1Times.add(s.time);
-      });
-      if (v1Clashes > 0) {
-        issues.push(`Timing Clash: Detected ${v1Clashes} overlapping start time(s) in v1 schedule + missing setup/meal breaks.`);
-      } else {
-        issues.push(`Schedule Buffer: Added dedicated vendor setup & meal/break slots.`);
-      }
-
-      if (ctx.isOutdoor) {
-        issues.push(`Outdoor Weather Risk: Missing waterproof canopy budget and rain-fallback checklist item.`);
-      }
-      if (ctx.perGuestBudget < 120 && input.currency === 'INR') {
-        issues.push(`Tight Per-Guest Budget (${formatMoney(ctx.perGuestBudget)}/guest): Prioritized essentials & bulk catering.`);
-      }
-      issues.push(`Safety & Buffer: Added +10% guest margin (${Math.ceil(input.guests * 1.1)} plates) and first-aid/power backup.`);
-
-      // 4. Workhorse v2: Apply Every Fix Flagged by Devil's Advocate
-      const fixedSchedule = JSON.parse(JSON.stringify(v1Schedule));
-      if (ctx.isHackathon) {
-        fixedSchedule[1].time = '09:45 AM';
-        fixedSchedule[1].title = 'Problem Statement Drop (Clash Fixed)';
-        fixedSchedule[1].fixedByAdvocate = true;
-        fixedSchedule.unshift({ id: 's0', time: '08:00 AM', duration: '60 min', title: 'Power, Wi-Fi Load Test & Setup', owner: 'Tech Ops', fixedByAdvocate: true });
-        fixedSchedule.splice(4, 0, { id: 's4', time: '01:15 PM', duration: '45 min', title: 'Lunch & Networking Break (Added)', owner: 'Catering', fixedByAdvocate: true });
-        fixedSchedule.splice(5, 0, { id: 's5', time: '08:30 PM', duration: '45 min', title: 'Dinner + Midnight Chai (Added)', owner: 'Hospitality', fixedByAdvocate: true });
-      } else if (ctx.isCorporate) {
-        fixedSchedule[1].time = '10:00 AM';
-        fixedSchedule[1].title = 'Keynote & Product Demo (Clash Fixed)';
-        fixedSchedule[1].fixedByAdvocate = true;
-        fixedSchedule.unshift({ id: 's0', time: '08:30 AM', duration: '60 min', title: 'Stage, Mic & Slide Deck Test', owner: 'AV Team', fixedByAdvocate: true });
-        fixedSchedule.splice(4, 0, { id: 's_lunch', time: '12:00 PM', duration: '60 min', title: 'Networking Lunch Break (Added)', owner: 'Catering', fixedByAdvocate: true });
-      } else if (ctx.isFest) {
-        fixedSchedule[1].time = '09:45 AM';
-        fixedSchedule[1].title = 'Opening Keynote (Clash Fixed)';
-        fixedSchedule[1].fixedByAdvocate = true;
-        fixedSchedule.unshift({ id: 's0', time: '08:00 AM', duration: '60 min', title: 'Venue Setup & Mic Check', owner: 'Ops & Tech', fixedByAdvocate: true });
-        fixedSchedule.splice(4, 0, { id: 's4', time: '12:30 PM', duration: '60 min', title: 'Lunch & Hydration Break (Added)', owner: 'Catering', fixedByAdvocate: true });
-      } else if (ctx.isWorkshop) {
-        fixedSchedule.unshift({ id: 's0', time: '08:45 AM', duration: '45 min', title: 'Power Strips & AV Test', owner: 'Tech Lead', fixedByAdvocate: true });
-        fixedSchedule.splice(3, 0, { id: 's2b', time: '11:45 AM', duration: '15 min', title: 'Tea Break (Added)', owner: 'Hospitality', fixedByAdvocate: true });
-        fixedSchedule.splice(4, 0, { id: 's3', time: '12:00 PM', duration: '45 min', title: 'Lunch Break (Added)', owner: 'Catering', fixedByAdvocate: true });
-      } else {
-        fixedSchedule[1].time = '06:45 PM';
-        fixedSchedule[1].title = 'Games & Music (Clash Fixed)';
-        fixedSchedule[1].fixedByAdvocate = true;
-        fixedSchedule.unshift({ id: 's0', time: '05:00 PM', duration: '60 min', title: 'Decor & Soundcheck (Added)', owner: 'Decor & DJ', fixedByAdvocate: true });
-      }
-
-      const v2RawBudget = JSON.parse(JSON.stringify(v1Budget));
-      if (ctx.isOutdoor) {
-        v2RawBudget.push({ id: 'b_out', category: 'Canopy & Weather Backup', notes: 'Waterproof tent & outdoor power covers', amount: Math.round(input.budget * 0.08) });
-        fixedSchedule.unshift({ id: 's_out', time: '07:30 AM', duration: '30 min', title: 'Weather & Canopy Safety Check', owner: 'Site Ops', fixedByAdvocate: true });
-      }
-
-      const v2RawTotal = v2RawBudget.reduce((s, i) => s + i.amount, 0);
-      const contingencyAmt = Math.round(input.budget * 0.10);
-      const targetSpend = input.budget - contingencyAmt;
-      const scale = targetSpend / v2RawTotal;
-
-      const fixedBudget = v2RawBudget.map(item => ({
-        ...item,
-        amount: Math.floor((item.amount * scale) / 50) * 50
-      }));
-      const currentSum = fixedBudget.reduce((s, i) => s + i.amount, 0);
-      if (fixedBudget.length > 0) fixedBudget[0].amount += (targetSpend - currentSum);
-      fixedBudget.push({
-        id: 'b_cont',
-        category: 'Safety Reserve (10%)',
-        notes: 'For last-minute extras',
-        amount: contingencyAmt
-      });
-
-      const fixedChecklist = [...v1Checklist];
-      if (ctx.isOutdoor) {
-        fixedChecklist.unshift({ id: 'c_out', phase: 'Pre-Event', priority: 'High', text: 'Book waterproof tent & indoor rain-fallback hall', done: false });
-      }
-      if (ctx.isLarge) {
-        fixedChecklist.push({ id: 'c_crowd', phase: 'Event Day', priority: 'High', text: `Staff ${Math.max(2, Math.ceil(input.guests / 25))} volunteers for check-in & crowd flow`, done: false });
-      }
-      fixedChecklist.push(
-        { id: 'c_adv1', phase: 'Day Before', priority: 'High', text: `Keep +10% extra seating/food buffer (${Math.ceil(input.guests * 1.1)} total)`, done: false },
-        { id: 'c_adv2', phase: 'Event Day', priority: 'High', text: 'Keep first-aid kit, drinking water & power backup ready', done: false }
-      );
-
-      const auditLog = [
-        {
-          agent: 'Mastermind',
-          role: 'Broke task into 4 steps',
-          badgeClass: 'bg-zinc-100 text-zinc-800',
-          message: `Analyzed "${input.eventType}" (${ctx.isOutdoor ? 'Outdoor' : 'Indoor'}, ${input.guests} guests) and assigned 4 workstreams:`,
-          bullets: mastermindSteps
-        },
-        {
-          agent: "Devil's Advocate",
-          role: 'Caught mistakes & sent back',
-          badgeClass: 'bg-amber-100 text-amber-900',
-          message: `Audited Workhorse v1, flagged ${issues.length} issues, and sent it back for fixes:`,
-          bullets: issues
-        },
-        {
-          agent: 'Workhorse',
-          role: 'Fixed & finalized v2 plan',
-          badgeClass: 'bg-blue-50 text-[#1E3A8A]',
-          message: `Fixed all ${issues.length} issues: balanced budget to ${formatMoney(input.budget)} (with ${formatMoney(contingencyAmt)} reserve) and resolved all timing clashes.`,
-          bullets: []
-        }
-      ];
-
-      return {
-        mastermindSummary: `Split "${input.eventType}" (${ctx.isOutdoor ? 'Outdoor' : 'Indoor'}) into 4 steps.`,
-        workhorseSummary: `Built ${fixedSchedule.length} time slots, ${fixedBudget.length} budget lines, and ${fixedChecklist.length} tasks.`,
-        advocateSummary: `Caught ${issues.length} risks and sent fixes back to Workhorse.`,
-        schedule: fixedSchedule,
-        budgetItems: fixedBudget,
-        checklist: fixedChecklist,
-        auditLog,
-        v1Snapshot: { total: v1Total, clashes: v1Clashes, missingItems: 2 },
-        v2Snapshot: { total: input.budget, clashes: 0, contingency: contingencyAmt },
-        fixesCount: issues.length
-      };
-    }
-
-    async function runGeminiEngine(input) {
-      const prompt = `Plan an event with 3 agents (Mastermind, Workhorse, Devil's Advocate):
-Event: ${input.eventType} | Date: ${input.eventDate} | Budget: ${input.budget} ${input.currency} | Guests: ${input.guests}.
-Return ONLY JSON:
-{
-  "mastermindSummary": "string",
-  "workhorseSummary": "string",
-  "advocateSummary": "string",
-  "fixesCount": number,
-  "v1Snapshot": {"total": number, "clashes": number, "missingItems": number},
-  "v2Snapshot": {"total": number, "clashes": 0, "contingency": number},
-  "schedule": [{"id": "s1", "time": "09:00 AM", "duration": "45 min", "title": "string", "owner": "string", "fixedByAdvocate": boolean}],
-  "budgetItems": [{"id": "b1", "category": "string", "notes": "string", "amount": number}],
-  "checklist": [{"id": "c1", "phase": "Pre-Event|Day Before|Event Day", "priority": "High|Medium|Low", "text": "string", "done": false}],
-  "auditLog": [{"agent": "Mastermind|Workhorse|Devil's Advocate", "role": "string", "message": "string", "bullets": ["string"]}]
-}`;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.35 }
-        })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
-      parsed.auditLog = (parsed.auditLog || []).map(e => ({
-        ...e,
-        badgeClass: e.agent === 'Mastermind' ? 'bg-zinc-100 text-zinc-800'
-          : e.agent === "Devil's Advocate" ? 'bg-amber-100 text-amber-900' : 'bg-blue-50 text-[#1E3A8A]'
-      }));
-      return parsed;
-    }
-
-    async function executeAgentPipeline(e) {
-      if (e) e.preventDefault();
-      state.eventType = document.getElementById('eventType').value.trim() || 'Community Event';
-      state.eventDate = document.getElementById('eventDate').value || getDefaultDate();
-      state.budget = Math.max(500, Number(document.getElementById('eventBudget').value) || 10000);
-      state.currency = document.getElementById('eventCurrency').value || 'INR';
-      state.guests = Math.max(5, Number(document.getElementById('eventGuests').value) || 50);
-
-      const btn = document.getElementById('btnRunAgents');
-      btn.disabled = true;
-      btn.classList.add('opacity-70');
-
-      setAgentStatus('Mastermind', 'Planning...', 'bg-zinc-900 text-white', true);
-      setAgentStatus('Workhorse', 'Waiting', 'bg-zinc-100 text-zinc-500', false);
-      setAgentStatus('Advocate', 'Waiting', 'bg-zinc-100 text-zinc-500', false);
-
-      let result;
-      try {
-        if (geminiApiKey) {
-          result = await runGeminiEngine(state);
-        } else {
-          await new Promise(r => setTimeout(r, 200));
-          result = runSmartEngine(state);
-        }
-      } catch (err) {
-        showToast('Using Smart Mode (API unavailable).');
-        result = runSmartEngine(state);
-      }
-
-      document.getElementById('logMastermind').textContent = result.mastermindSummary;
-      setAgentStatus('Mastermind', 'Done', 'bg-zinc-200 text-zinc-800', false);
-
-      setAgentStatus('Workhorse', 'Drafting...', 'bg-[#1E3A8A] text-white', true);
-      await new Promise(r => setTimeout(r, 180));
-
-      setAgentStatus('Advocate', 'Checking...', 'bg-[#D97706] text-white', true);
-      document.getElementById('logAdvocate').textContent = result.advocateSummary;
-      await new Promise(r => setTimeout(r, 220));
-      setAgentStatus('Advocate', `${result.fixesCount} Fixed`, 'bg-amber-100 text-amber-900', false);
-
-      document.getElementById('logWorkhorse').textContent = result.workhorseSummary;
-      setAgentStatus('Workhorse', 'Ready', 'bg-blue-50 text-[#1E3A8A]', false);
-
-      state.schedule = result.schedule || [];
-      state.budgetItems = result.budgetItems || [];
-      state.checklist = result.checklist || [];
-      state.auditLog = result.auditLog || [];
-      state.v1Snapshot = result.v1Snapshot || { total: 0, clashes: 1, missingItems: 2 };
-      state.v2Snapshot = result.v2Snapshot || { total: state.budget, clashes: 0, contingency: 0 };
-      state.fixesCount = result.fixesCount || 0;
-
-      renderAll();
-      btn.disabled = false;
-      btn.classList.remove('opacity-70');
-      showToast('TanPlan checked & verified!');
-    }
-
-    function setAgentStatus(agent, text, classes, active) {
-      const statusEl = document.getElementById(`status${agent}`);
-      const cardEl = document.getElementById(`card${agent}`);
-      statusEl.textContent = text;
-      statusEl.className = `text-[11px] font-semibold px-2 py-0.5 rounded-md ${classes}`;
-      cardEl.classList.toggle('agent-highlight', active);
-    }
-
-    function detectScheduleClashes() {
-      const seen = new Set();
-      const clashes = new Set();
-      state.schedule.forEach(s => {
-        const key = s.time.trim().toUpperCase();
-        if (seen.has(key)) clashes.add(key);
-        seen.add(key);
-      });
-      return clashes;
-    }
-
-    function renderAll() {
-      renderKPIs();
-      renderSchedule();
-      renderBudget();
-      renderChecklist();
-      renderAuditLog();
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function renderKPIs() {
-      const totalAllocated = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      const diff = state.budget - totalAllocated;
-      const perGuest = state.guests > 0 ? totalAllocated / state.guests : 0;
-      const doneCount = state.checklist.filter(c => c.done).length;
-      const clashes = detectScheduleClashes();
-
-      document.getElementById('kpiAllocated').textContent = formatMoney(totalAllocated);
-      const budgetSub = document.getElementById('kpiBudgetSub');
-      if (diff >= 0) {
-        budgetSub.textContent = `${formatMoney(diff)} under limit`;
-        budgetSub.className = 'text-[11px] font-medium text-emerald-700 mt-0.5';
-      } else {
-        budgetSub.textContent = `${formatMoney(Math.abs(diff))} over budget`;
-        budgetSub.className = 'text-[11px] font-semibold text-amber-700 mt-0.5';
-      }
-
-      document.getElementById('kpiPerGuest').textContent = formatMoney(perGuest);
-      document.getElementById('kpiGuestsSub').textContent = `${state.guests} guests on ${state.eventDate}`;
-
-      const bufferPlates = Math.ceil(state.guests * 1.1);
-      const volunteers = Math.max(2, Math.ceil(state.guests / 25));
-      document.getElementById('kpiBuffer').textContent = `${bufferPlates} Plates`;
-      document.getElementById('kpiStaffSub').textContent = `~${volunteers} crew recommended`;
-
-      const ok = diff >= 0 && clashes.size === 0;
-      const healthEl = document.getElementById('kpiHealth');
-      healthEl.textContent = ok ? '100% Checked' : 'Needs Review';
-      healthEl.className = `text-xl font-bold num mt-0.5 ${ok ? 'text-emerald-700' : 'text-amber-700'}`;
-      document.getElementById('kpiChecklistSub').textContent = `${doneCount}/${state.checklist.length} tasks done`;
-      document.getElementById('auditBadge').textContent = state.fixesCount;
-    }
-
-    function renderSchedule() {
-      const container = document.getElementById('scheduleList');
-      const clashes = detectScheduleClashes();
-      container.innerHTML = state.schedule.map(item => {
-        const isClashing = clashes.has(item.time.trim().toUpperCase());
-        return `
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F5F0]/70 border ${isClashing ? 'border-amber-500 bg-amber-50/40' : 'border-[#E5E0D8]'}">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E0D8] text-zinc-900 num font-semibold text-xs whitespace-nowrap">${escapeHtml(item.time)}</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <p class="text-sm font-semibold text-zinc-900 truncate">${escapeHtml(item.title)}</p>
-                  ${item.fixedByAdvocate ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-900">Verified Fix</span>' : ''}
-                  ${isClashing ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-red-100 text-red-800">Time Clash</span>' : ''}
-                </div>
-                <p class="text-xs text-zinc-500 mt-0.5">${escapeHtml(item.duration)} &middot; ${escapeHtml(item.owner)}</p>
-              </div>
-            </div>
-            <button type="button" data-del-sched="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-zinc-200/60 transition no-print cursor-pointer" title="Remove">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderBudget() {
-      const tbody = document.getElementById('budgetTableBody');
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-
-      tbody.innerHTML = state.budgetItems.map(item => `
-        <tr>
-          <td class="py-3 pr-3 font-medium text-zinc-900">${escapeHtml(item.category)}</td>
-          <td class="py-3 px-3 text-xs text-zinc-500">${escapeHtml(item.notes)}</td>
-          <td class="py-3 pl-3 text-right">
-            <input type="number" min="0" step="100" value="${Number(item.amount) || 0}" data-budget-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.category)}" class="w-28 px-2.5 py-1 rounded-lg bg-[#F7F5F0] border border-[#E5E0D8] text-right text-xs num font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" />
-          </td>
-        </tr>
-      `).join('');
-
-      document.getElementById('budgetTotalAmt').textContent = formatMoney(total);
-
-      const ctx = document.getElementById('budgetChart').getContext('2d');
-      const palette = ['#18181B', '#1E3A8A', '#D97706', '#15803D', '#52525B', '#0F766E', '#71717A'];
-      if (budgetChartInstance) budgetChartInstance.destroy();
-      budgetChartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: state.budgetItems.map(i => i.category),
-          datasets: [{
-            data: state.budgetItems.map(i => i.amount),
-            backgroundColor: state.budgetItems.map((_, idx) => palette[idx % palette.length]),
-            borderColor: '#F7F5F0',
-            borderWidth: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'bottom', labels: { color: '#27272A', boxWidth: 12, font: { size: 11 } } }
-          }
-        }
-      });
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById('checklistContainer');
-      const done = state.checklist.filter(c => c.done).length;
-      const pct = state.checklist.length ? Math.round((done / state.checklist.length) * 100) : 0;
-      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
-
-      const filtered = state.phaseFilter === 'All'
-        ? state.checklist
-        : state.checklist.filter(c => c.phase === state.phaseFilter);
-
-      if (!filtered.length) {
-        container.innerHTML = '<p class="text-sm text-zinc-500 col-span-2">No tasks in this phase.</p>';
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => `
-        <div class="flex items-start justify-between gap-2 p-3.5 rounded-xl bg-[#F7F5F0]/70 border border-[#E5E0D8]">
-          <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer">
-            <input type="checkbox" ${item.done ? 'checked' : ''} data-check-id="${escapeHtml(item.id)}" class="mt-0.5 w-4 h-4 rounded accent-[#1E3A8A]" />
-            <div class="min-w-0 flex-1">
-              <p class="text-sm ${item.done ? 'line-through text-zinc-400' : 'text-zinc-900 font-medium'}">${escapeHtml(item.text)}</p>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-200/70 text-zinc-700">${escapeHtml(item.phase)}</span>
-            </div>
-          </label>
-          <button type="button" data-del-task="${escapeHtml(item.id)}" class="p-1 rounded text-zinc-400 hover:text-red-600 no-print cursor-pointer" title="Delete">
-            <i data-lucide="x" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function renderAuditLog() {
-      document.getElementById('diffSummaryGrid').innerHTML = `
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-          <p class="text-xs font-bold text-amber-900 mb-1.5">Before Devil's Advocate (First Draft)</p>
-          <p class="text-xs text-zinc-700">Budget: <strong class="num">${formatMoney(state.v1Snapshot.total)}</strong> (Over limit) &middot; ${state.v1Snapshot.clashes} timing clash &middot; Missing safety items</p>
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-          <p class="text-xs font-bold text-emerald-900 mb-1.5">After Fixes (Final Checked Plan)</p>
-          <p class="text-xs text-zinc-700">Budget: <strong class="num">${formatMoney(state.v2Snapshot.total)}</strong> (Includes ${formatMoney(state.v2Snapshot.contingency)} reserve) &middot; 0 clashes</p>
-        </div>
-      `;
-
-      document.getElementById('auditLogContainer').innerHTML = state.auditLog.map(entry => `
-        <div class="p-4 rounded-xl bg-[#F7F5F0]/70 border border-[#E5E0D8] space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${entry.badgeClass}">${escapeHtml(entry.agent)}</span>
-            <span class="text-xs text-zinc-500">${escapeHtml(entry.role)}</span>
-          </div>
-          <p class="text-sm text-zinc-800">${escapeHtml(entry.message)}</p>
-          ${entry.bullets && entry.bullets.length ? `
-            <ul class="list-disc list-inside space-y-1 text-xs text-zinc-600 pl-1">
-              ${entry.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
-            </ul>
-          ` : ''}
-        </div>
-      `).join('');
-    }
-
-    function applyCustomConstraint() {
-      const inputEl = document.getElementById('customConstraintInput');
-      const text = inputEl.value.trim();
-      if (!text) return showToast('Type a request or constraint first.');
-
-      const lower = text.toLowerCase();
-      const changes = [];
-
-      const guestMatch = lower.match(/(?:add|more|\+)\s*(\d+)\s*guests?/);
-      if (guestMatch) {
-        const extra = Number(guestMatch[1]);
-        state.guests += extra;
-        document.getElementById('eventGuests').value = state.guests;
-        changes.push(`Updated guest count to ${state.guests} (+${extra} guests) and recalculated plate buffer.`);
-      }
-
-      const cutMatch = lower.match(/(?:cut|reduce)\s*(?:budget)?\s*(\d+)\s*%/);
-      if (cutMatch) {
-        const pct = Math.min(50, Number(cutMatch[1])) / 100;
-        state.budget = Math.round(state.budget * (1 - pct));
-        document.getElementById('eventBudget').value = state.budget;
-        const total = state.budgetItems.reduce((s, i) => s + i.amount, 0);
-        if (total > 0) {
-          const factor = state.budget / total;
-          state.budgetItems.forEach(b => { b.amount = Math.round((b.amount * factor) / 50) * 50; });
-        }
-        changes.push(`Reduced budget cap by ${cutMatch[1]}% to ${formatMoney(state.budget)} and re-balanced all categories.`);
-      }
-
-      if (/rain|outdoor|weather/.test(lower)) {
-        changes.push('Added waterproof tent backup & indoor fallback space to checklist and 07:30 AM weather check to schedule.');
-        state.schedule.unshift({ id: 's_rain_' + Date.now(), time: '07:30 AM', duration: '30 min', title: 'Weather & Canopy Check', owner: 'Ops Team', fixedByAdvocate: true });
-        state.checklist.unshift({ id: 'c_rain_' + Date.now(), phase: 'Pre-Event', priority: 'High', text: 'Confirm waterproof canopy & indoor rain-fallback hall', done: false });
-      } else if (/vegan|veg|food|diet|allergy/.test(lower)) {
-        changes.push('Added vegan & allergen-labeled catering station task.');
-        state.checklist.unshift({ id: 'c_food_' + Date.now(), phase: 'Pre-Event', priority: 'High', text: 'Confirm labeled vegan/allergen-free food stations with caterer', done: false });
-      } else if (changes.length === 0) {
-        changes.push(`Added action item: "${text}"`);
-        state.checklist.unshift({ id: 'c_custom_' + Date.now(), phase: 'Pre-Event', priority: 'High', text: text, done: false });
-      }
-
-      state.fixesCount += 1;
-      state.auditLog.push({
-        agent: "Devil's Advocate",
-        role: 'Smart Adjustment -> Workhorse Applied',
-        badgeClass: 'bg-amber-100 text-amber-900',
-        message: `Processed your request: "${text}"`,
-        bullets: changes
-      });
-
-      inputEl.value = '';
-      renderAll();
-      showToast('Agents updated your plan!');
-    }
-
-    function simulateMistakeDemo() {
-      // Intentionally add a duplicate time slot and +5000 overspend so judges see live detection
-      if (state.schedule.length > 0) {
-        state.schedule.push({ id: 's_err_' + Date.now(), time: state.schedule[0].time, duration: '30 min', title: 'Unchecked Overlap Slot (Demo)', owner: 'Test', fixedByAdvocate: false });
-      }
-      if (state.budgetItems.length > 0) {
-        state.budgetItems[0].amount += 5000;
-      }
-      state.auditLog.push({
-        agent: "Devil's Advocate",
-        role: 'Live Mistake Catch Demo',
-        badgeClass: 'bg-amber-100 text-amber-900',
-        message: 'Caught an injected +5,000 budget overrun and a duplicate schedule slot! Use "Fit to Budget" or delete the clashing slot to restore 100% Checked status.',
-        bullets: ['Overrun detected in Plan Health KPI', 'Time Clash badge highlighted in Schedule tab']
-      });
-      state.fixesCount += 1;
-      renderAll();
-      showToast('Mistake injected & caught by Devil\'s Advocate!');
-    }
-
-    function buildMarkdownReport() {
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      return [
-        `# ${state.eventType} — TanPlan (by Tanmay)`,
-        `Date: ${state.eventDate} | Guests: ${state.guests} | Budget: ${formatMoney(total)}`,
-        ``,
-        `## Schedule`,
-        ...state.schedule.map(s => `- **${s.time}** (${s.duration}) — ${s.title}`),
-        ``,
-        `## Budget`,
-        ...state.budgetItems.map(b => `- **${b.category}:** ${formatMoney(b.amount)} (${b.notes})`),
-        ``,
-        `## Checklist`,
-        ...state.checklist.map(c => `- [${c.done ? 'x' : ' '}] ${c.phase}: ${c.text}`)
-      ].join('\n');
-    }
-
-    function buildPrintableHtml() {
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(state.eventType)} — TanPlan Brief</title>
-        <style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#18181B;line-height:1.5}h1{margin-bottom:4px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border-bottom:1px solid #e4e4e7;padding:8px;text-align:left}th{background:#f4f4f5}.num{text-align:right}</style>
-      </head><body>
-        <h1>${escapeHtml(state.eventType)}</h1>
-        <p><strong>Date:</strong> ${escapeHtml(state.eventDate)} &bull; <strong>Guests:</strong> ${state.guests} (+10% buffer: ${Math.ceil(state.guests * 1.1)} plates) &bull; <strong>Total Budget:</strong> ${escapeHtml(formatMoney(total))}</p>
-        <h2>Schedule</h2>
-        <ul>${state.schedule.map(s => `<li><strong>${escapeHtml(s.time)}</strong> (${escapeHtml(s.duration)}) — ${escapeHtml(s.title)} <em>(${escapeHtml(s.owner)})</em></li>`).join('')}</ul>
-        <h2>Budget Split</h2>
-        <table><thead><tr><th>Category</th><th>Notes</th><th class="num">Amount</th></tr></thead><tbody>
-        ${state.budgetItems.map(b => `<tr><td>${escapeHtml(b.category)}</td><td>${escapeHtml(b.notes)}</td><td class="num">${escapeHtml(formatMoney(b.amount))}</td></tr>`).join('')}
-        </tbody></table>
-        <h2>Action Checklist</h2>
-        <ul>${state.checklist.map(c => `<li>[${c.done ? 'x' : ' '}] <strong>${escapeHtml(c.phase)}:</strong> ${escapeHtml(c.text)}</li>`).join('')}</ul>
-      </body></html>`;
-    }
-
-    function generatePdfFile() {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        showToast('PDF library still loading; try again in a second.');
-        return;
-      }
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
-      const margin = 44;
-      const maxW = pageW - margin * 2;
-      let y = 50;
-
-      function ensureSpace(needed) {
-        if (y + needed > pageH - 44) {
-          doc.addPage();
-          y = 50;
-        }
-      }
-
-      doc.setFillColor(24, 24, 27);
-      doc.rect(0, 0, pageW, 74, 'F');
-      doc.setTextColor(255, 255, 255);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(18);
-      doc.text(state.eventType, margin, 34);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      doc.text(
-        `TanPlan by Tanmay  |  Date: ${state.eventDate}  |  Guests: ${state.guests} (+10% buffer: ${Math.ceil(state.guests * 1.1)})  |  Budget: ${formatPdfMoney(total)}`,
-        margin,
-        54
-      );
-      y = 100;
-
-      function writeHeading(title) {
-        ensureSpace(32);
-        doc.setTextColor(30, 58, 138);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(13);
-        doc.text(title, margin, y);
-        y += 6;
-        doc.setDrawColor(229, 224, 216);
-        doc.line(margin, y, pageW - margin, y);
-        y += 16;
-      }
-
-      writeHeading(`Run-of-Show Schedule (${state.schedule.length} Blocks)`);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      doc.setTextColor(24, 24, 27);
-      state.schedule.forEach(s => {
-        const line = `${s.time} (${s.duration}) - ${s.title} [${s.owner}]`;
-        const wrapped = doc.splitTextToSize(line, maxW);
-        ensureSpace(wrapped.length * 14 + 4);
-        doc.text(wrapped, margin, y);
-        y += wrapped.length * 14 + 3;
-      });
-      y += 12;
-
-      writeHeading('Itemized Budget Split');
-      state.budgetItems.forEach(b => {
-        ensureSpace(18);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        doc.setTextColor(24, 24, 27);
-        doc.text(b.category, margin, y);
-        doc.text(formatPdfMoney(b.amount), pageW - margin, y, { align: 'right' });
-        y += 13;
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9);
-        doc.setTextColor(113, 113, 122);
-        doc.text(b.notes, margin, y);
-        y += 14;
-      });
-      ensureSpace(24);
-      doc.setDrawColor(24, 24, 27);
-      doc.line(margin, y - 4, pageW - margin, y - 4);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(24, 24, 27);
-      doc.text('Total Allocated', margin, y + 10);
-      doc.text(formatPdfMoney(total), pageW - margin, y + 10, { align: 'right' });
-      y += 30;
-
-      writeHeading(`Action Checklist (${state.checklist.length} Tasks)`);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      doc.setTextColor(24, 24, 27);
-      state.checklist.forEach(c => {
-        const status = c.done ? '[Done]' : '[ ]';
-        const wrapped = doc.splitTextToSize(`${status} (${c.phase}) ${c.text}`, maxW);
-        ensureSpace(wrapped.length * 14 + 4);
-        doc.text(wrapped, margin, y);
-        y += wrapped.length * 14 + 3;
-      });
-
-      const filename = `${state.eventType.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-tanplan.pdf`;
-      doc.save(filename);
-      showToast('PDF downloaded!');
-    }
-
-    function openReportModal() {
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      document.getElementById('reportPreviewBody').innerHTML = `
-        <div class="p-4 rounded-xl bg-[#F7F5F0] border border-[#E5E0D8]">
-          <h3 class="font-serif-display text-lg font-bold text-zinc-900">${escapeHtml(state.eventType)}</h3>
-          <p class="text-xs text-zinc-600 mt-1">Date: <strong>${escapeHtml(state.eventDate)}</strong> &middot; Guests: <strong>${state.guests}</strong> &middot; Allocated: <strong>${escapeHtml(formatMoney(total))}</strong></p>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Schedule (${state.schedule.length} slots)</h4>
-          <ul class="space-y-1 text-xs">${state.schedule.map(s => `<li><strong>${escapeHtml(s.time)}</strong> — ${escapeHtml(s.title)} (${escapeHtml(s.duration)})</li>`).join('')}</ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Budget Split</h4>
-          <ul class="space-y-1 text-xs">${state.budgetItems.map(b => `<li><strong>${escapeHtml(b.category)}:</strong> ${escapeHtml(formatMoney(b.amount))}</li>`).join('')}</ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Checklist (${state.checklist.length} tasks)</h4>
-          <ul class="space-y-1 text-xs">${state.checklist.map(c => `<li>${c.done ? '&#9745;' : '&#9744;'} <strong>${escapeHtml(c.phase)}:</strong> ${escapeHtml(c.text)}</li>`).join('')}</ul>
-        </div>
-      `;
-      const modal = document.getElementById('reportModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function downloadBlob(content, mime, filename) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    // Listeners
-    document.getElementById('eventForm').addEventListener('submit', executeAgentPipeline);
-
-    document.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById('eventType').value = btn.dataset.type;
-        document.getElementById('eventBudget').value = btn.dataset.budget;
-        document.getElementById('eventGuests').value = btn.dataset.guests;
-        document.getElementById('eventCurrency').value = btn.dataset.currency;
-        executeAgentPipeline();
-      });
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.className = b.dataset.tab === target
-            ? 'tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#18181B] text-white transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer'
-            : 'tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 transition whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer';
-        });
-        document.querySelectorAll('.tab-panel').forEach(p => {
-          p.classList.toggle('hidden', p.id !== `panel-${target}`);
-        });
-      });
-    });
-
-    document.getElementById('scheduleList').addEventListener('click', e => {
-      const btn = e.target.closest('[data-del-sched]');
-      if (!btn) return;
-      state.schedule = state.schedule.filter(s => s.id !== btn.dataset.delSched);
-      renderKPIs();
-      renderSchedule();
-      if (window.lucide) window.lucide.createIcons();
-    });
-
-    document.getElementById('btnAddSched').addEventListener('click', () => {
-      const timeEl = document.getElementById('newSchedTime');
-      const titleEl = document.getElementById('newSchedTitle');
-      const time = timeEl.value.trim() || '04:30 PM';
-      const title = titleEl.value.trim();
-      if (!title) return showToast('Enter an activity name first.');
-      state.schedule.push({ id: 's_' + Date.now(), time, duration: '30 min', title, owner: 'Organizer', fixedByAdvocate: false });
-      timeEl.value = '';
-      titleEl.value = '';
-      renderKPIs();
-      renderSchedule();
-      if (window.lucide) window.lucide.createIcons();
-    });
-
-    document.getElementById('budgetTableBody').addEventListener('input', e => {
-      const input = e.target.closest('[data-budget-id]');
-      if (!input) return;
-      const item = state.budgetItems.find(b => b.id === input.dataset.budgetId);
-      if (item) {
-        item.amount = Math.max(0, Number(input.value) || 0);
-        const total = state.budgetItems.reduce((s, i) => s + i.amount, 0);
-        document.getElementById('budgetTotalAmt').textContent = formatMoney(total);
-        if (budgetChartInstance) {
-          budgetChartInstance.data.datasets[0].data = state.budgetItems.map(i => i.amount);
-          budgetChartInstance.update();
-        }
-        renderKPIs();
-      }
-    });
-
-    document.getElementById('btnAutoBalance').addEventListener('click', () => {
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      if (total <= 0 || !state.budgetItems.length) return;
-      const factor = state.budget / total;
-      state.budgetItems.forEach(item => {
-        item.amount = Math.floor((item.amount * factor) / 50) * 50;
-      });
-      const newSum = state.budgetItems.reduce((s, i) => s + i.amount, 0);
-      state.budgetItems[0].amount += (state.budget - newSum);
-      renderKPIs();
-      renderBudget();
-      showToast(`Budget fitted to ${formatMoney(state.budget)}.`);
-    });
-
-    document.getElementById('checklistContainer').addEventListener('change', e => {
-      const cb = e.target.closest('[data-check-id]');
-      if (!cb) return;
-      const item = state.checklist.find(c => c.id === cb.dataset.checkId);
-      if (item) {
-        item.done = cb.checked;
-        renderKPIs();
-        renderChecklist();
-        if (window.lucide) window.lucide.createIcons();
-      }
-    });
-
-    document.getElementById('checklistContainer').addEventListener('click', e => {
-      const delBtn = e.target.closest('[data-del-task]');
-      if (!delBtn) return;
-      state.checklist = state.checklist.filter(c => c.id !== delBtn.dataset.delTask);
-      renderKPIs();
-      renderChecklist();
-      if (window.lucide) window.lucide.createIcons();
-    });
-
-    document.getElementById('phaseFilterBar').addEventListener('click', e => {
-      const btn = e.target.closest('.phase-filter');
-      if (!btn) return;
-      state.phaseFilter = btn.dataset.phase;
-      document.querySelectorAll('.phase-filter').forEach(b => {
-        b.className = b.dataset.phase === state.phaseFilter
-          ? 'phase-filter px-2.5 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white cursor-pointer'
-          : 'phase-filter px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5F0] text-zinc-700 hover:bg-zinc-200 cursor-pointer';
-      });
-      renderChecklist();
-      if (window.lucide) window.lucide.createIcons();
-    });
-
-    document.getElementById('btnAddTask').addEventListener('click', () => {
-      const phase = document.getElementById('newTaskPhase').value;
-      const textEl = document.getElementById('newTaskText');
-      const text = textEl.value.trim();
-      if (!text) return showToast('Enter a task first.');
-      state.checklist.push({ id: 'c_' + Date.now(), phase, priority: 'Medium', text, done: false });
-      textEl.value = '';
-      renderKPIs();
-      renderChecklist();
-      if (window.lucide) window.lucide.createIcons();
-    });
-
-    document.getElementById('btnTestMistake').addEventListener('click', () => {
-      const total = state.budgetItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      const clashes = detectScheduleClashes();
-      const findings = [
-        total > state.budget
-          ? `Over Budget: Current total is ${formatMoney(total)} (${formatMoney(total - state.budget)} over cap).`
-          : `Budget OK: ${formatMoney(total)} fits within ${formatMoney(state.budget)}.`,
-        clashes.size > 0
-          ? `Time Clash: ${clashes.size} overlapping time slot(s) found.`
-          : 'Schedule OK: 0 overlapping time slots.'
-      ];
-      state.auditLog.push({
-        agent: "Devil's Advocate",
-        role: 'Live Re-Check',
-        badgeClass: 'bg-amber-100 text-amber-900',
-        message: 'Re-checked your current edits:',
-        bullets: findings
-      });
-      renderAuditLog();
-      document.querySelector('[data-tab="audit"]').click();
-      showToast("Devil's Advocate re-check complete!");
-    });
-
-    document.getElementById('btnApplyConstraint').addEventListener('click', applyCustomConstraint);
-    document.getElementById('customConstraintInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        applyCustomConstraint();
-      }
-    });
-    document.getElementById('btnSimulateMistake').addEventListener('click', simulateMistakeDemo);
-
-    document.getElementById('btnCopyPlan').addEventListener('click', async () => {
-      const md = buildMarkdownReport();
-      try {
-        await navigator.clipboard.writeText(md);
-        showToast('Plan copied!');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = md;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Plan copied!');
-      }
-    });
-
-    document.getElementById('btnExportCsv').addEventListener('click', () => {
-      const rows = [['Category', 'Includes', 'Amount (' + state.currency + ')']];
-      state.budgetItems.forEach(b => rows.push([`"${b.category.replace(/"/g, '""')}"`, `"${b.notes.replace(/"/g, '""')}"`, b.amount]));
-      const csv = rows.map(r => r.join(',')).join('\n');
-      downloadBlob(csv, 'text/csv;charset=utf-8', `${state.eventType.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-budget.csv`);
-      showToast('CSV downloaded!');
-    });
-
-    document.getElementById('btnOpenReport').addEventListener('click', openReportModal);
-    document.getElementById('btnCloseReport').addEventListener('click', () => {
-      const modal = document.getElementById('reportModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    });
-    document.getElementById('btnDownloadPdf').addEventListener('click', generatePdfFile);
-    document.getElementById('btnDownloadReportHtml').addEventListener('click', () => {
-      downloadBlob(buildPrintableHtml(), 'text/html;charset=utf-8', `${state.eventType.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-report.html`);
-      showToast('Printable HTML report downloaded!');
-    });
-    document.getElementById('btnDownloadReportMd').addEventListener('click', () => {
-      downloadBlob(buildMarkdownReport(), 'text/markdown;charset=utf-8', `${state.eventType.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-plan.md`);
-      showToast('Markdown plan downloaded!');
-    });
-    document.getElementById('btnNativePrint').addEventListener('click', () => {
-      const modal = document.getElementById('reportModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      try {
-        window.print();
-      } catch (e) {
-        showToast('Use Download PDF to save as PDF.');
-      }
-    });
-
-    const apiModal = document.getElementById('apiModal');
-    function updateApiBadge() {
-      document.getElementById('apiModeLabel').textContent = geminiApiKey ? 'Gemini Live' : 'Smart Mode';
-      document.getElementById('apiDot').className = geminiApiKey ? 'w-2 h-2 rounded-full bg-amber-400' : 'w-2 h-2 rounded-full bg-emerald-400';
-    }
-    document.getElementById('btnApiSettings').addEventListener('click', () => {
-      document.getElementById('geminiKeyInput').value = geminiApiKey;
-      apiModal.classList.remove('hidden');
-      apiModal.classList.add('flex');
-    });
-    document.getElementById('btnCloseModal').addEventListener('click', () => {
-      apiModal.classList.add('hidden');
-      apiModal.classList.remove('flex');
-    });
-    document.getElementById('btnSaveKey').addEventListener('click', () => {
-      geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
-      try { localStorage.setItem('tanplan_gemini_key', geminiApiKey); } catch (e) {}
-      updateApiBadge();
-      apiModal.classList.add('hidden');
-      apiModal.classList.remove('flex');
-      showToast(geminiApiKey ? 'Gemini Live enabled!' : 'Using Smart Mode.');
-    });
-    document.getElementById('btnClearKey').addEventListener('click', () => {
-      geminiApiKey = '';
-      document.getElementById('geminiKeyInput').value = '';
-      try { localStorage.removeItem('tanplan_gemini_key'); } catch (e) {}
-      updateApiBadge();
-      apiModal.classList.add('hidden');
-      apiModal.classList.remove('flex');
-      showToast('Switched to Smart Mode.');
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('eventDate').value = getDefaultDate();
-      updateApiBadge();
-      executeAgentPipeline();
-    });
-  </script>
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-xs text-zinc-600 flex flex-wrap items-center justify-between gap-2 no-print">
+    <p>TanPlan by Tanmay &middot; Built with The Agent Trio (Mastermind, Workhorse, Devil's Advocate)</p>
+    <p>PromptWars x Syntax Squad &middot; Client-Side &amp; Accessible</p>
+  </footer>
+
+  <script src="planner-engine.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

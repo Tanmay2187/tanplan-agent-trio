@@ -1,6 +1,6 @@
 # TanPlan by Tanmay — Agent Trio Prompts
 
-This document contains the exact system prompts used by **TanPlan** when running in **Live Gemini API** mode (`gemini-2.5-flash`) as well as the deterministic logic mirrored by the built-in Smart Engine.
+This document contains the exact system prompts used by **TanPlan** when running in **Live Gemini API** mode (`gemini-2.5-flash`) as well as the deterministic logic mirrored by `planner-engine.js`.
 
 ## 1. Mastermind Agent (Task Decomposition)
 ```text
@@ -20,7 +20,7 @@ You are Workhorse, the execution specialist in TanPlan by Tanmay.
 Using Mastermind's plan for "{{eventType}}" on {{date}} with {{guests}} guests and a budget of {{currency}} {{budget}}:
 1. Generate a chronological run-of-show schedule (time, duration, activity, owner).
 2. Generate a categorized budget split (category, amount, notes).
-3. Generate a practical checklist tagged by phase (Pre-Event, Event Day, Post-Event).
+3. Generate a practical checklist tagged by phase (Pre-Event, Day Before, Event Day).
 ```
 
 ## 3. Devil's Advocate Agent (Audit & Send-Back)

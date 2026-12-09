@@ -1,0 +1,77 @@
+/* TanPlan by Tanmay — Editorial Styles & Accessibility Focus Rules */
+:root {
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #18181B;
+  --ink-secondary: #52525B;
+  --accent-navy: #1E3A8A;
+  --accent-saffron: #D97706;
+  --border-warm: #E5E0D8;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-highlight {
+  border-color: var(--accent-navy) !important;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+}
+
+/* High-visibility keyboard focus indicator for WCAG 2.1 AA */
+:focus-visible {
+  outline: 2px solid var(--accent-navy);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
